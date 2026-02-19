@@ -32,12 +32,24 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    console.log('Login attempt:', { email, password: '***' })
     try {
       await login(email, password)
+      console.log('Login successful:', { email, password: '***' })
       toast.success('Welcome back!')
       navigate('/browse')
     } catch (error: any) {
-      toast.error(error.response?.data?.error || 'Login failed')
+      console.error('Login error:', error)
+      console.error('Error response:', error.response)
+      const errorMsg = error.response?.data?.error || error.message || 'Login failed'
+      const details = error.response?.data?.details
+      if (details && Array.isArray(details)) {
+        details.forEach((detail: any) => {
+          toast.error(detail.message)
+        })
+      } else {
+        toast.error(errorMsg)
+      }
     }
   }
 

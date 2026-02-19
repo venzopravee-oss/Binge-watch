@@ -35,7 +35,7 @@ interface ShimmerRowProps {
   title?: string;
 }
 
-export function ShimmerRow({ count = 6, title = 'Loading...' }: ShimmerRowProps) {
+export function ShimmerRow({ count = 6 }: ShimmerRowProps) {
   return (
     <div className="py-4">
       <div className="h-8 w-48 bg-gray-800 rounded mb-4 mx-4 md:mx-12 animate-pulse" />

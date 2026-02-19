@@ -18,7 +18,8 @@
     "prisma:studio": "npm run prisma:studio --workspace=server"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "netlify-cli": "^23.15.1"
   },
   "engines": {
     "node": ">=18.0.0"

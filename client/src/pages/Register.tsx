@@ -34,12 +34,23 @@ export default function Register() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    console.log('Register attempt:', { username, email, phone, password: '***' })
     try {
       await register(username, email, phone, password)
-      toast.success('Account created!')
-      navigate('/browse')
+      toast.success('Account created! Please log in.')
+      navigate('/login')
     } catch (error: any) {
-      toast.error(error.response?.data?.error || 'Registration failed')
+      console.error('Register error:', error)
+      console.error('Error response:', error.response)
+      const errorMsg = error.response?.data?.error || error.message || 'Registration failed'
+      const details = error.response?.data?.details
+      if (details && Array.isArray(details)) {
+        details.forEach((detail: any) => {
+          toast.error(detail.message)
+        })
+      } else {
+        toast.error(errorMsg)
+      }
     }
   }
 
@@ -218,6 +229,9 @@ export default function Register() {
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
                 </div>
+                <p className="text-xs text-white/40 mt-1 ml-1">
+                  Password must be 6+ chars with uppercase, lowercase, and number
+                </p>
 
                 {/* Submit Button */}
                 <motion.button

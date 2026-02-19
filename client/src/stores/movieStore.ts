@@ -35,7 +35,7 @@ interface MovieState {
   deleteMovie: (id: string) => Promise<void>
 }
 
-export const useMovieStore = create<MovieState>((set, get) => ({
+export const useMovieStore = create<MovieState>((set) => ({
   movies: [],
   isLoading: false,
   error: null,

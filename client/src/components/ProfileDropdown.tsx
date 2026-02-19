@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, LogOut, Settings, ChevronDown } from 'lucide-react';
+import { LogOut, Settings, ChevronDown } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
@@ -35,8 +35,8 @@ function ProfileDropdownComponent() {
     return () => document.removeEventListener('keydown', handleEscape);
   }, []);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     toast.success('Logged out successfully');
     navigate('/login');
   };
@@ -104,7 +104,7 @@ function ProfileDropdownComponent() {
             <div className="py-2">
               <button
                 onClick={() => {
-                  toast.info('Settings coming soon!');
+                  toast('Settings coming soon!', { icon: '⚙️' });
                   setIsOpen(false);
                 }}
                 className="w-full flex items-center gap-3 px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-white transition-colors text-sm"
